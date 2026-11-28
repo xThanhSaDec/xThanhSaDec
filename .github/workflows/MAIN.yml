@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Colors follow the Aurora Night palette (scripts/build_aurora_svgs.py).
+      # Colors follow the Obsidian & Amber Bento Lab palette (scripts/build_bento_svgs.py).
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: show_icons=true&rank_icon=github&bg_color=0D152C&title_color=34F5C5&icon_color=A78BFA&text_color=C4D9EC&ring_color=34F5C5&border_color=1E2E58&border_radius=20
+          options: show_icons=true&rank_icon=github&bg_color=111115&title_color=F59E0B&icon_color=FBBF24&text_color=D6D3D1&ring_color=F59E0B&border_color=26262F&border_radius=14
           path: dist/stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -32,7 +32,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: layout=compact&langs_count=6&hide=html,css&bg_color=0D152C&title_color=34F5C5&text_color=C4D9EC&border_color=1E2E58&border_radius=20
+          options: layout=compact&langs_count=6&hide=html,css&bg_color=111115&title_color=F59E0B&text_color=D6D3D1&border_color=26262F&border_radius=14
           path: dist/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true

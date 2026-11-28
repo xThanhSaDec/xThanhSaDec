@@ -5,34 +5,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Tran Huynh Xuan Thanh - AI & Data Science Intern, IT student at HCMUTE focusing on Computer Vision, RAG, NLP, and Explainable Machine Learning.">
-  <title>Tran Huynh Xuan Thanh | AI &amp; Data Science Portfolio</title>
+    content="Tran Huynh Xuan Thanh — AI & Data Science Portfolio. Computer Vision, Vietnamese RAG, and Explainable Machine Learning.">
+  <title>Tran Huynh Xuan Thanh // AI &amp; Data Science Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --void: #070B19;
-      --nebula: #0D152C;
-      --surface: #101A36;
-      --card: rgba(14, 23, 48, 0.78);
-      --card-solid: #0E1730;
-      --line: rgba(56, 84, 143, 0.34);
-      --line-strong: rgba(52, 245, 197, 0.36);
-      --text: #ECF7FF;
-      --soft: #C4D9EC;
-      --muted: #8AA6C8;
-      --mint: #34F5C5;
-      --cyan: #38BDF8;
-      --violet: #A78BFA;
-      --rose: #F472B6;
-      --ink: #041E1D;
-      --max: 1140px;
-      --radius-sm: 10px;
-      --radius-md: 18px;
-      --radius-lg: 24px;
+      --bg: #0A0A0C;
+      --panel: #111115;
+      --inset: #17171D;
+      --border: #26262F;
+      --border-hi: #3B3B48;
+      --border-warm: rgba(245, 158, 11, 0.35);
+      --text: #FAFAF9;
+      --soft: #D6D3D1;
+      --muted: #8E8E9B;
+      --amber: #F59E0B;
+      --gold: #FBBF24;
+      --coral: #FB7185;
+      --sage: #4ADE80;
+      --ink: #0B0B0E;
+      --max: 1120px;
+      --r: 14px;
     }
 
     * {
@@ -46,38 +43,16 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background-color: var(--void);
-      color: var(--text);
-      font-family: "Outfit", system-ui, -apple-system, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Ambient Aurora Night background */
-    .aurora-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 68% 45% at 18% 6%, rgba(167, 139, 250, 0.16), transparent 64%),
-        radial-gradient(ellipse 56% 40% at 78% 10%, rgba(52, 245, 197, 0.14), transparent 62%),
-        radial-gradient(ellipse 48% 36% at 50% 92%, rgba(56, 189, 248, 0.10), transparent 65%),
-        var(--void);
-    }
-
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
+      background-color: var(--bg);
       background-image:
-        linear-gradient(90deg, rgba(138, 166, 200, 0.04) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(138, 166, 200, 0.04) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 90%);
+        radial-gradient(ellipse 52% 36% at 86% 0%, rgba(245, 158, 11, 0.11), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 12% 100%, rgba(251, 113, 133, 0.06), transparent 60%),
+        radial-gradient(#24242F 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text);
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
     }
 
     a {
@@ -85,30 +60,38 @@
       text-decoration: none;
     }
 
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
     a:focus-visible,
     button:focus-visible {
-      outline: 2px solid var(--mint);
-      outline-offset: 4px;
-      border-radius: 6px;
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
     }
 
     .shell {
-      width: min(100% - 36px, var(--max));
+      width: min(100% - 32px, var(--max));
       margin: 0 auto;
     }
 
-    /* Top navigation */
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    /* Sticky Top Command Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: rgba(7, 11, 25, 0.78);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(18px);
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      min-height: 74px;
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -118,655 +101,653 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--mint), var(--cyan));
+    .brand-tag {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--amber);
       color: var(--ink);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 0 22px rgba(52, 245, 197, 0.25);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 24px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
+      gap: 22px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links a {
-      transition: color 0.2s ease;
+      letter-spacing: 0.05em;
     }
 
     .nav-links a:hover {
-      color: var(--mint);
+      color: var(--amber);
     }
 
-    /* Hero */
-    .hero {
-      padding: 76px 0 64px;
+    /* Bento Grid Layout */
+    main {
+      padding: 30px 0 72px;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(290px, 410px);
-      gap: clamp(32px, 5vw, 68px);
-      align-items: center;
+      gap: 28px;
     }
 
-    .status-pill {
+    .bento-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 26px;
+      transition: border-color 0.2s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-hi);
+    }
+
+    .bento-card.warm {
+      border-color: var(--border-warm);
+    }
+
+    /* Hero Bento (Asymmetric 1.55fr / 1fr) */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+      gap: 14px;
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 95% 0%, rgba(245, 158, 11, 0.12), transparent 52%);
+      pointer-events: none;
+    }
+
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .live-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(52, 245, 197, 0.08);
-      border: 1px solid rgba(52, 245, 197, 0.28);
-      color: var(--mint);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
-      margin-bottom: 22px;
+      gap: 8px;
+      color: var(--soft);
     }
 
-    .pulse-dot {
+    .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 0 0 rgba(52, 245, 197, 0.7);
-      animation: pulse-ring 2s ease-out infinite;
+      background: var(--sage);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: ping 2s ease-out infinite;
     }
 
-    @keyframes pulse-ring {
+    @keyframes ping {
       0% {
-        box-shadow: 0 0 0 0 rgba(52, 245, 197, 0.65);
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
       }
 
       100% {
-        box-shadow: 0 0 0 10px rgba(52, 245, 197, 0);
+        box-shadow: 0 0 0 9px rgba(74, 222, 128, 0);
       }
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-transform: uppercase;
     }
 
     h1 {
       margin: 0 0 14px;
-      font-size: clamp(2.4rem, 4.8vw, 3.85rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      font-weight: 800;
-    }
-
-    .hero-role {
-      margin: 0 0 20px;
-      font-size: clamp(1.08rem, 1.8vw, 1.3rem);
-      font-weight: 600;
-      background: linear-gradient(90deg, var(--mint), var(--cyan), var(--violet));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      font-weight: 700;
     }
 
     .hero-copy {
-      margin: 0 0 30px;
-      max-width: 58ch;
+      margin: 0;
+      max-width: 54ch;
       color: var(--soft);
-      font-size: 1.04rem;
+      font-size: 1.03rem;
     }
 
-    .actions {
+    .cta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .cta-tile {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
+    .cta-tile:hover {
       transform: translateY(-2px);
+      border-color: var(--amber);
     }
 
-    .btn-primary {
-      background: var(--mint);
+    .cta-tile.primary {
+      background: var(--amber);
+      border-color: var(--gold);
       color: var(--ink);
-      box-shadow: 0 8px 26px rgba(52, 245, 197, 0.24);
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 12px 32px rgba(52, 245, 197, 0.36);
+    .cta-tile.primary:hover {
+      background: var(--gold);
     }
 
-    .btn-ghost {
-      background: rgba(16, 26, 54, 0.85);
-      border: 1px solid var(--line);
-      color: var(--text);
+    .cta-tile span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.66rem;
+      opacity: 0.75;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--mint);
+    .cta-tile strong {
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    /* Profile stage (avatar + quick facts) */
-    .profile-stage {
-      position: relative;
+    /* Right Hero Column: Portrait + Ledger */
+    .hero-side {
       display: grid;
       gap: 14px;
     }
 
-    .avatar-frame {
-      position: relative;
-      border-radius: var(--radius-lg);
-      padding: 10px;
-      background: linear-gradient(145deg, rgba(52, 245, 197, 0.22), rgba(167, 139, 250, 0.2), rgba(14, 23, 48, 0.9));
-      box-shadow: 0 24px 60px rgba(3, 6, 18, 0.65);
+    .portrait-box {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      align-items: center;
     }
 
-    .avatar-inner {
-      border-radius: 16px;
+    .avatar-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 12px;
       overflow: hidden;
-      aspect-ratio: 4 / 4.4;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(52, 245, 197, 0.18), transparent 55%),
-        radial-gradient(circle at 75% 75%, rgba(167, 139, 250, 0.22), transparent 55%),
-        var(--nebula);
+      background: var(--inset);
+      border: 1px solid var(--border-warm);
       display: grid;
       place-items: center;
-      position: relative;
+      flex-shrink: 0;
     }
 
-    .avatar-inner img {
+    .avatar-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .avatar-fallback {
-      text-align: center;
-      padding: 28px;
-    }
-
     .avatar-monogram {
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 2.3rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--mint);
-      background: rgba(16, 26, 54, 0.9);
-      border: 1.5px solid rgba(52, 245, 197, 0.45);
-      box-shadow: 0 0 36px rgba(52, 245, 197, 0.18);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--amber);
     }
 
-    .avatar-fallback p {
+    .portrait-meta strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .portrait-meta p {
       margin: 0;
       font-size: 0.86rem;
       color: var(--muted);
-      font-family: "JetBrains Mono", monospace;
     }
 
-    .quick-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      backdrop-filter: blur(12px);
+    .ledger {
+      padding: 18px 20px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px 16px;
+      gap: 10px;
     }
 
-    .quick-item span {
-      display: block;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
+    .ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--amber);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid #1C1C24;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .ledger-row span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .quick-item strong {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text);
+    .ledger-row strong {
+      font-size: 0.94rem;
+      text-align: right;
     }
 
-    .quick-item strong.accent {
-      color: var(--mint);
+    .amber {
+      color: var(--amber);
     }
 
-    /* Sections */
-    section.block {
-      padding: 64px 0;
-      border-top: 1px solid var(--line);
+    .coral {
+      color: var(--coral);
     }
 
-    .section-head {
+    /* Section Header */
+    .sec-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 16px;
     }
 
-    .section-title-wrap {
+    .sec-title {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .kicker {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      color: var(--mint);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(52, 245, 197, 0.1);
-      border: 1px solid rgba(52, 245, 197, 0.25);
+    .idx-badge {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #1D170E;
+      border: 1px solid var(--border-warm);
+      color: var(--amber);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
     }
 
     h2 {
       margin: 0;
-      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-      letter-spacing: -0.02em;
-    }
-
-    .section-note {
-      margin: 0;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Metrics strip */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 26px;
-    }
-
-    .metric-tile {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .metric-val {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--mint);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .metric-val.violet {
-      color: var(--violet);
-    }
-
-    .metric-val.cyan {
-      color: var(--cyan);
-    }
-
-    .metric-label {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .lead {
-      margin: 0;
-      max-width: 74ch;
-      font-size: 1.08rem;
-      color: var(--soft);
-    }
-
-    /* Projects grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--line-strong);
-      box-shadow: 0 20px 44px rgba(3, 8, 22, 0.55);
-    }
-
-    .project-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .project-tag {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.74rem;
-      color: var(--violet);
+      font-size: 1.25rem;
       letter-spacing: 0.02em;
-    }
-
-    .project-badge {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(52, 245, 197, 0.1);
-      border: 1px solid rgba(52, 245, 197, 0.25);
-      color: var(--mint);
-    }
-
-    .project-card h3 {
-      margin: 0;
-      font-size: 1.28rem;
-      line-height: 1.25;
-    }
-
-    .project-card p {
-      margin: 0;
-      color: var(--soft);
-      font-size: 0.95rem;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    .chip {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(20, 34, 70, 0.92);
-      border: 1px solid rgba(56, 84, 143, 0.5);
-      color: var(--soft);
-    }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(56, 84, 143, 0.25);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-    }
-
-    .project-links a {
-      color: var(--mint);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .project-links a:hover {
-      text-decoration: underline;
-    }
-
-    /* Research Spotlight */
-    .research-card {
-      background: linear-gradient(135deg, rgba(16, 26, 54, 0.92), rgba(14, 23, 48, 0.82));
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.7fr);
-      gap: 28px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .research-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 88% 20%, rgba(167, 139, 250, 0.16), transparent 55%);
-      pointer-events: none;
-    }
-
-    .research-card h3 {
-      margin: 10px 0 12px;
-      font-size: 1.45rem;
-      line-height: 1.25;
-    }
-
-    .research-card p {
-      margin: 0 0 16px;
-      color: var(--soft);
-    }
-
-    .research-meta {
-      background: rgba(7, 11, 25, 0.55);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      display: grid;
-      gap: 12px;
-      position: relative;
-    }
-
-    .research-meta div span {
-      display: block;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
       text-transform: uppercase;
     }
 
-    .research-meta div strong {
-      font-size: 0.96rem;
-      color: var(--text);
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .skill-group {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 22px;
-    }
-
-    .skill-group h3 {
-      margin: 0 0 14px;
-      font-size: 1.05rem;
-      color: var(--mint);
+    /* Filter tabs for Projects */
+    .filter-bar {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    /* Awards & Education */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      transition: all 0.16s ease;
     }
 
-    .timeline-list {
+    .filter-btn:hover {
+      border-color: var(--border-hi);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--amber);
+      border-color: var(--gold);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Projects Bento: Flagship full-width + paired grid */
+    .work-stack {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .work-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-warm);
+    }
+
+    .work-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
+      gap: 24px;
+      align-items: center;
+      border-left: 3px solid var(--amber);
+    }
+
+    .work-card.featured.coral-edge {
+      border-left-color: var(--coral);
+    }
+
+    .work-card.hidden {
+      display: none;
+    }
+
+    .work-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+    }
+
+    .work-kicker.coral {
+      color: var(--coral);
+    }
+
+    .work-card h3 {
+      margin: 4px 0 6px;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+    }
+
+    .work-card p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--soft);
+    }
+
+    .spec-box {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .spec-box-head {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meter-row {
+      display: grid;
+      gap: 5px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+    }
+
+    .meter-track {
+      height: 5px;
+      border-radius: 99px;
+      background: #252530;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--amber);
+    }
+
+    .meter-fill.coral {
+      background: var(--coral);
+    }
+
+    .work-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #1E1E27;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+    }
+
+    .work-links a {
+      color: var(--amber);
+    }
+
+    .work-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Research + Skills Bento */
+    .split-bento {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+    }
+
+    .matrix-rows {
+      display: grid;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-top: 12px;
+      border-top: 1px solid #1E1E27;
+    }
+
+    .matrix-row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .matrix-cat {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--amber);
+      padding-top: 4px;
+    }
+
+    /* Awards & Education */
+    .award-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 14px;
+      gap: 10px;
     }
 
-    .timeline-item {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
+    .award-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--inset);
+      border: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 14px;
     }
 
-    .timeline-item strong {
+    .award-item strong {
       display: block;
-      font-size: 1rem;
-      margin-bottom: 3px;
+      font-size: 0.96rem;
     }
 
-    .timeline-item span {
+    .award-item span {
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.88rem;
     }
 
-    .year-pill {
+    .yr {
       flex-shrink: 0;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "IBM Plex Mono", monospace;
       font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--cyan);
+      color: var(--amber);
+      background: #21190D;
+      border: 1px solid var(--border-warm);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
-    .edu-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 26px;
+    /* Contact strip */
+    .contact-bar {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .contact-tile {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 8px;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.18s ease, transform 0.18s ease;
     }
 
-    .edu-card h3 {
-      margin: 8px 0 6px;
-      font-size: 1.25rem;
+    .contact-tile:hover {
+      border-color: var(--amber);
+      transform: translateY(-2px);
     }
 
-    .edu-card p {
-      margin: 0;
-      color: var(--soft);
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .contact-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .contact-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--mint);
-    }
-
-    .contact-card span {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--mint);
+    .contact-tile span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--amber);
       text-transform: uppercase;
     }
 
-    .contact-card strong {
-      font-size: 0.95rem;
+    .contact-tile strong {
+      font-size: 0.94rem;
       word-break: break-word;
     }
 
     footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0 42px;
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
       color: var(--muted);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
     }
 
-    .footer-inner {
+    .footer-flex {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
     }
 
-    @media (max-width: 920px) {
-      .hero,
-      .projects-grid,
-      .research-card,
-      .skills-grid,
-      .two-col {
+    @media (max-width: 900px) {
+      .hero-bento,
+      .work-stack,
+      .work-card.featured,
+      .split-bento,
+      .contact-bar {
         grid-template-columns: 1fr;
       }
 
-      .metrics-grid,
-      .contact-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .work-card.featured {
+        grid-column: span 1;
       }
 
-      .nav-links {
-        gap: 14px;
+      .cta-strip {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 560px) {
-      .metrics-grid,
-      .contact-grid,
-      .quick-card {
+    @media (max-width: 540px) {
+      .matrix-row {
         grid-template-columns: 1fr;
       }
 
@@ -780,476 +761,452 @@
 </head>
 
 <body>
-  <div class="aurora-backdrop" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
-
   <header class="topbar">
     <nav class="shell nav" aria-label="Primary navigation">
       <a class="brand" href="#top">
-        <span class="brand-mark">XT</span>
+        <span class="brand-tag">XT // LAB</span>
         <span>Tran Huynh Xuan Thanh</span>
       </a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
+        <a href="#work">Systems</a>
         <a href="#research">Research</a>
-        <a href="#skills">Skills</a>
-        <a href="#awards">Awards</a>
+        <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="shell hero" aria-labelledby="hero-title">
-      <div>
-        <div class="status-pill">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Open to AI / ML &amp; Data Science Internships</span>
+  <main id="top" class="shell">
+    <!-- Asymmetric Hero Bento -->
+    <section class="hero-bento" aria-labelledby="hero-title">
+      <div class="bento-card warm hero-main">
+        <div class="status-line">
+          <span class="live-pill"><span class="dot" aria-hidden="true"></span>AVAILABLE FOR AI / ML &amp; DATA SCIENCE INTERNSHIPS</span>
+          <span>HCMUTE · HO CHI MINH CITY</span>
         </div>
-        <h1 id="hero-title">Tran Huynh Xuan Thanh</h1>
-        <p class="hero-role">AI &amp; Data Science Intern · Computer Vision, RAG &amp; Explainable ML</p>
-        <p class="hero-copy">
-          Artificial Intelligence undergraduate at HCMUTE and <strong>Eureka 2025 Semi-finalist</strong>.
-          I build end-to-end machine learning products — combining deep learning research, Vietnamese RAG
-          assistants, and explainable tabular modeling with production web backends.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="./TranHuynhXuanThanh_Resume.pdf" target="_blank" rel="noopener">
-            View Resume (PDF)
+
+        <div>
+          <p class="eyebrow">Artificial Intelligence Undergraduate · 2023—2027</p>
+          <h1 id="hero-title">Tran Huynh Xuan Thanh</h1>
+          <p class="hero-copy">
+            I turn computer vision, Vietnamese RAG, and explainable machine learning research into
+            reliable full-stack products. Semi-finalist at the <strong>Eureka Scientific Research Competition 2025</strong>.
+          </p>
+        </div>
+
+        <div class="cta-strip">
+          <a class="cta-tile primary" href="./TranHuynhXuanThanh_Resume.pdf" target="_blank" rel="noopener">
+            <span>01 // PDF</span>
+            <strong>Resume <span>&nearr;</span></strong>
           </a>
-          <a class="btn btn-ghost" href="https://github.com/xThanhSaDec" target="_blank" rel="noopener">
-            GitHub
+          <a class="cta-tile" href="https://github.com/xThanhSaDec" target="_blank" rel="noopener">
+            <span>02 // CODE</span>
+            <strong>GitHub <span>&nearr;</span></strong>
           </a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/thanh-tran-a08b3b281/" target="_blank"
-            rel="noopener">
-            LinkedIn
+          <a class="cta-tile" href="https://www.linkedin.com/in/thanh-tran-a08b3b281/" target="_blank" rel="noopener">
+            <span>03 // SOCIAL</span>
+            <strong>LinkedIn <span>&nearr;</span></strong>
           </a>
-          <a class="btn btn-ghost" href="https://www.credly.com/users/tran-huynh-xuan-thanh/badges#credly"
-            target="_blank" rel="noopener">
-            Credly
+          <a class="cta-tile" href="https://www.credly.com/users/tran-huynh-xuan-thanh/badges#credly" target="_blank" rel="noopener">
+            <span>04 // CLOUD</span>
+            <strong>Credly <span>&nearr;</span></strong>
           </a>
         </div>
       </div>
 
-      <aside class="profile-stage" aria-label="Profile overview">
-        <div class="avatar-frame">
-          <div class="avatar-inner">
+      <aside class="hero-side" aria-label="Credentials and identity">
+        <div class="bento-card portrait-box">
+          <div class="avatar-wrap">
             <img src="./assets/avatar.jpg" alt="Portrait of Tran Huynh Xuan Thanh"
               onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
-            <div class="avatar-fallback" hidden>
-              <div class="avatar-monogram">XT</div>
-              <p>Tran Huynh Xuan Thanh</p>
-              <p>Ho Chi Minh City · HCMUTE</p>
-            </div>
+            <span class="avatar-monogram" hidden>XT</span>
+          </div>
+          <div class="portrait-meta">
+            <strong>B.IT — Artificial Intelligence</strong>
+            <p>HCMC University of Technology and Engineering (HCMUTE)</p>
           </div>
         </div>
-        <div class="quick-card">
-          <div class="quick-item">
-            <span>University</span>
-            <strong>HCMUTE · AI Major</strong>
+
+        <div class="bento-card ledger">
+          <div class="ledger-head">
+            <span>// CREDENTIALS LEDGER</span>
+            <span class="mono" style="color: var(--muted);">VERIFIED</span>
           </div>
-          <div class="quick-item">
-            <span>GPA</span>
-            <strong class="accent">3.32 / 4.00</strong>
+          <div class="ledger-row">
+            <span>CUMULATIVE GPA</span>
+            <strong class="amber">3.32 / 4.00</strong>
           </div>
-          <div class="quick-item">
-            <span>Research</span>
-            <strong>Eureka Semi-finalist</strong>
+          <div class="ledger-row">
+            <span>RESEARCH AWARD</span>
+            <strong>Eureka 2025 Semi-finalist</strong>
           </div>
-          <div class="quick-item">
-            <span>Location</span>
-            <strong>Ho Chi Minh City</strong>
+          <div class="ledger-row">
+            <span>ENGLISH</span>
+            <strong>IELTS Academic 6.0</strong>
+          </div>
+          <div class="ledger-row">
+            <span>CERTIFICATIONS</span>
+            <strong class="amber">AWS · Axon Active Scrum</strong>
           </div>
         </div>
       </aside>
     </section>
 
-    <!-- 01 About -->
-    <section id="about" class="block">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <span class="kicker">01</span>
-            <h2>About &amp; Objective</h2>
-          </div>
-          <p class="section-note">From research notebooks to deployed AI apps</p>
+    <!-- 01 Selected Systems & Projects -->
+    <section id="work">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="idx-badge">01</span>
+          <h2>Selected Systems</h2>
         </div>
-        <p class="lead">
-          I am an IT student majoring in Artificial Intelligence with strong foundations in Machine Learning,
-          Computer Vision, NLP, and full-stack engineering. Experienced in both academic scientific research
-          and collaborative Agile/Scrum product development, I am seeking an AI/ML or Data Science internship
-          where I can turn models into reliable, real-world solutions.
-        </p>
-        <div class="metrics-grid">
-          <div class="metric-tile">
-            <div class="metric-val">3.32 / 4.00</div>
-            <div class="metric-label">Cumulative GPA · B.IT AI Major</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-val violet">Eureka 2025</div>
-            <div class="metric-label">Scientific Research Semi-finalist</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-val cyan">IELTS 6.0</div>
-            <div class="metric-label">Academic English Proficiency</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-val">AWS · Scrum</div>
-            <div class="metric-label">Cloud/Data &amp; Axon Active Certified</div>
-          </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">All (4)</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI &amp; ML</button>
+          <button class="filter-btn" data-filter="fullstack" type="button">Full-Stack</button>
+          <button class="filter-btn" data-filter="ml" type="button">Tabular / Core</button>
         </div>
       </div>
-    </section>
 
-    <!-- 02 Projects -->
-    <section id="projects" class="block">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <span class="kicker">02</span>
-            <h2>Featured Projects</h2>
-          </div>
-          <p class="section-note">Selected engineering &amp; ML repositories</p>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: NutriDish -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-tag">Computer Vision · Full-Stack AI</span>
-              <span class="project-badge">131 Food Classes</span>
-            </div>
-            <h3>NutriDish – AI Food Recognition &amp; Nutrition Tracker</h3>
-            <p>
-              AI-powered web application that classifies 131 international and traditional Vietnamese dishes
-              from user photos with PyTorch ResNet-50 and Vision Transformer models, returning calorie/macro
-              breakdowns, personalized TDEE daily targets, meal logs, and progress charts.
-            </p>
-            <div class="chip-row">
-              <span class="chip">Python</span>
-              <span class="chip">PyTorch</span>
-              <span class="chip">ResNet-50 / ViT</span>
-              <span class="chip">Flask</span>
-              <span class="chip">Supabase</span>
-              <span class="chip">PostgreSQL</span>
-              <span class="chip">Chart.js</span>
-              <span class="chip">Docker</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/xThanhSaDec/NUTRITION_WEB_APP_FinalVersion" target="_blank"
-                rel="noopener">Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 2: MedPrecision -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-tag">RAG Chatbot · Healthcare Platform</span>
-              <span class="project-badge">LangChain · FAISS · Qwen</span>
-            </div>
-            <h3>MedPrecision – Chatbot-Assisted Hospital Booking</h3>
-            <p>
-              Full-stack hospital appointment platform enabling patients to search doctors/departments, consult
-              an AI symptom checker &amp; Vietnamese RAG assistant with safety fallbacks, book slots, complete
-              QR payments, and receive real-time Socket.IO notifications across patient, doctor, and admin roles.
-            </p>
-            <div class="chip-row">
-              <span class="chip">React</span>
-              <span class="chip">TypeScript</span>
-              <span class="chip">Tailwind CSS</span>
-              <span class="chip">Node.js</span>
-              <span class="chip">Express</span>
-              <span class="chip">MySQL</span>
-              <span class="chip">Socket.IO</span>
-              <span class="chip">LangChain</span>
-              <span class="chip">FAISS</span>
-              <span class="chip">Qwen LLM</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/ZaHuan478/SCRUM_FE" target="_blank" rel="noopener">Frontend Repo &rarr;</a>
-              <a href="https://github.com/ZaHuan478/SCRUM_BE" target="_blank" rel="noopener">Backend Repo &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 3: Fair ML Income Analysis -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-tag">Data Science · Explainable AI</span>
-              <span class="project-badge">0.928 ROC-AUC · 0.726 F1</span>
-            </div>
-            <h3>Fair ML Income Opportunity Analysis (1994 US Census)</h3>
-            <p>
-              End-to-end imbalanced classification study comparing LightGBM, XGBoost, Random Forest, and
-              Logistic Regression with SMOTE and threshold tuning. Audited model predictions and demographic
-              fairness across sensitive attributes using SHAP TreeExplainer and waterfall explanations.
-            </p>
-            <div class="chip-row">
-              <span class="chip">Python</span>
-              <span class="chip">LightGBM</span>
-              <span class="chip">XGBoost</span>
-              <span class="chip">SMOTE</span>
-              <span class="chip">SHAP</span>
-              <span class="chip">Fairness Audit</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/xThanhSaDec/INDS_FINAL_" target="_blank" rel="noopener">Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Project 4: California Housing Regression -->
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-tag">ML Fundamentals · From Scratch</span>
-              <span class="project-badge">GD &amp; Coordinate Descent</span>
-            </div>
-            <h3>California Housing – Regularized Regression Pipeline</h3>
-            <p>
-              Modular Python benchmark implementing Linear Regression, Ridge (L2 Gradient Descent), and
-              Lasso (L1 Coordinate Descent) entirely from scratch, complete with feature evaluation,
-              hyperparameter sensitivity curves, and visual diagnostics.
-            </p>
-            <div class="chip-row">
-              <span class="chip">Python</span>
-              <span class="chip">NumPy</span>
-              <span class="chip">Linear / Ridge / Lasso</span>
-              <span class="chip">Optimization</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/xThanhSaDec/GROUP_05_LINEAR_REGRESSION_" target="_blank"
-                rel="noopener">Repository &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 Scientific Research -->
-    <section id="research" class="block">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <span class="kicker">03</span>
-            <h2>Scientific Research</h2>
-          </div>
-          <p class="section-note">Medical Imaging &amp; Deep Learning</p>
-        </div>
-
-        <article class="research-card">
+      <div class="work-stack">
+        <!-- Flagship 1: NutriDish -->
+        <article class="work-card featured" data-cats="ai fullstack">
           <div>
-            <span class="project-badge">Eureka Scientific Research Competition 2025 · Semi-finalist</span>
-            <h3>Advanced Retinal Vessel Analysis Using Deep Learning for High-Resolution Image Segmentation</h3>
+            <span class="work-kicker">01 // COMPUTER VISION · PYTORCH · FLASK</span>
+            <h3>NutriDish — AI Food Recognition &amp; Nutrition Tracker</h3>
             <p>
-              Conducted a 10-month scientific research project developing deep learning segmentation
-              architectures for extracting fine micro-vascular structures from high-resolution retinal
-              fundus photographs, advancing to the Semi-final round of the national Eureka Student
-              Scientific Research Award.
+              End-to-end web platform classifying 131 international and traditional Vietnamese dishes from photos
+              using PyTorch ResNet-50 and Vision Transformer models, computing personalized daily TDEE/macro goals,
+              meal history logs, and nutrition analytics backed by Supabase and PostgreSQL.
             </p>
-            <div class="chip-row">
-              <span class="chip">Deep Learning</span>
-              <span class="chip">PyTorch</span>
-              <span class="chip">Medical Image Segmentation</span>
-              <span class="chip">High-Res Fundus Analysis</span>
+            <div class="tags">
+              <span class="tag">PyTorch</span>
+              <span class="tag">ResNet-50 / ViT</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Chart.js</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="work-links">
+              <a href="https://github.com/xThanhSaDec/NUTRITION_WEB_APP_FinalVersion" target="_blank" rel="noopener">View Repository &nearr;</a>
             </div>
           </div>
-          <div class="research-meta">
-            <div>
-              <span>Timeline</span>
-              <strong>10/2024 – 07/2025</strong>
+          <div class="spec-box">
+            <div class="spec-box-head">SYSTEM SPEC // VISION PIPELINE</div>
+            <div class="meter-row">
+              <div class="meter-top"><span>FOOD CATEGORIES</span><span class="amber">131 DISHES</span></div>
+              <div class="meter-track"><div class="meter-fill" style="width: 94%;"></div></div>
             </div>
-            <div>
-              <span>Recognition</span>
-              <strong>Semi-finalist · Eureka 2025</strong>
+            <div class="meter-row">
+              <div class="meter-top"><span>INFERENCE MODELS</span><span>RESNET-50 + VIT</span></div>
+              <div class="meter-track"><div class="meter-fill" style="width: 88%;"></div></div>
             </div>
-            <div>
-              <span>Institution</span>
-              <strong>HCMUTE · Faculty of IT</strong>
+            <div class="meter-row">
+              <div class="meter-top"><span>DEPLOYMENT</span><span>FLASK + DOCKER</span></div>
+              <div class="meter-track"><div class="meter-fill coral" style="width: 82%;"></div></div>
             </div>
+          </div>
+        </article>
+
+        <!-- Flagship 2: MedPrecision -->
+        <article class="work-card featured coral-edge" data-cats="ai fullstack">
+          <div>
+            <span class="work-kicker coral">02 // VIETNAMESE RAG CHATBOT · HEALTHCARE</span>
+            <h3>MedPrecision — Chatbot-Assisted Hospital Booking</h3>
+            <p>
+              Multi-role healthcare appointment platform where patients search doctors, describe symptoms to an AI
+              specialty recommender &amp; Vietnamese RAG assistant (LangChain, FAISS, Qwen LLM) with safety fallbacks,
+              book slots, complete QR payments, and receive real-time Socket.IO notifications.
+            </p>
+            <div class="tags">
+              <span class="tag">LangChain</span>
+              <span class="tag">FAISS</span>
+              <span class="tag">Qwen LLM</span>
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Socket.IO</span>
+            </div>
+            <div class="work-links">
+              <a href="https://github.com/ZaHuan478/SCRUM_FE" target="_blank" rel="noopener">Frontend Repo &nearr;</a>
+              <a href="https://github.com/ZaHuan478/SCRUM_BE" target="_blank" rel="noopener">Backend Repo &nearr;</a>
+            </div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-head">ARCHITECTURE // RAG &amp; BOOKING</div>
+            <div class="ledger-row"><span>RETRIEVAL</span><strong class="amber">FAISS Vector Store</strong></div>
+            <div class="ledger-row"><span>GENERATION</span><strong>Configurable Qwen LLM</strong></div>
+            <div class="ledger-row"><span>REALTIME</span><strong>Socket.IO + QR Pay</strong></div>
+            <div class="ledger-row"><span>GUARDRAILS</span><strong class="coral">Safety-first Fallbacks</strong></div>
+          </div>
+        </article>
+
+        <!-- Compact 3: Fair ML Income Analysis -->
+        <article class="work-card" data-cats="ai ml">
+          <span class="work-kicker">03 // EXPLAINABLE AI &amp; FAIRNESS</span>
+          <h3>Fair ML Income Opportunity Analysis</h3>
+          <p>
+            Benchmarked LightGBM, XGBoost, Random Forest, and Logistic Regression on imbalanced 1994 US Census
+            data with SMOTE and threshold tuning, auditing demographic fairness and individual errors via SHAP TreeExplainer.
+          </p>
+          <div class="spec-box">
+            <div class="meter-row">
+              <div class="meter-top"><span>ROC-AUC (LIGHTGBM + SMOTE)</span><span class="amber">0.928</span></div>
+              <div class="meter-track"><div class="meter-fill" style="width: 92.8%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-top"><span>F1-SCORE (MINORITY CLASS)</span><span class="coral">0.726</span></div>
+              <div class="meter-track"><div class="meter-fill coral" style="width: 72.6%;"></div></div>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">LightGBM</span>
+            <span class="tag">SMOTE</span>
+            <span class="tag">SHAP</span>
+            <span class="tag">Fairness Audit</span>
+          </div>
+          <div class="work-links">
+            <a href="https://github.com/xThanhSaDec/INDS_FINAL_" target="_blank" rel="noopener">View Repository &nearr;</a>
+          </div>
+        </article>
+
+        <!-- Compact 4: California Housing -->
+        <article class="work-card" data-cats="ml">
+          <span class="work-kicker coral">04 // ML FUNDAMENTALS FROM SCRATCH</span>
+          <h3>California Housing — Regularized Regression</h3>
+          <p>
+            Modular Python implementation of Linear Regression, L2 Ridge (Gradient Descent), and L1 Lasso
+            (Coordinate Descent) from scratch, including hyperparameter sensitivity sweeps and loss diagnostics.
+          </p>
+          <div class="spec-box">
+            <div class="ledger-row"><span>ALGORITHMS</span><strong>Linear · Ridge · Lasso</strong></div>
+            <div class="ledger-row"><span>SOLVERS</span><strong class="amber">GD &amp; Coordinate Descent</strong></div>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Optimization</span>
+            <span class="tag">Evaluation</span>
+          </div>
+          <div class="work-links">
+            <a href="https://github.com/xThanhSaDec/GROUP_05_LINEAR_REGRESSION_" target="_blank" rel="noopener">View Repository &nearr;</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 04 Technical Skills -->
-    <section id="skills" class="block">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <span class="kicker">04</span>
-            <h2>Technical Skills</h2>
-          </div>
-          <p class="section-note">Core AI, engineering, and cloud stack</p>
+    <!-- 02 Scientific Research -->
+    <section id="research">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="idx-badge">02</span>
+          <h2>Scientific Research</h2>
         </div>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3>AI, Machine Learning &amp; Data</h3>
-            <div class="chip-row">
-              <span class="chip">Deep Learning</span>
-              <span class="chip">Computer Vision</span>
-              <span class="chip">NLP</span>
-              <span class="chip">PyTorch</span>
-              <span class="chip">TensorFlow</span>
-              <span class="chip">Hugging Face</span>
-              <span class="chip">LangChain</span>
-              <span class="chip">FAISS / RAG</span>
-              <span class="chip">LightGBM / SHAP</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Programming Languages</h3>
-            <div class="chip-row">
-              <span class="chip">Python</span>
-              <span class="chip">Java</span>
-              <span class="chip">JavaScript</span>
-              <span class="chip">TypeScript</span>
-              <span class="chip">SQL</span>
-              <span class="chip">C#</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Web &amp; Database Engineering</h3>
-            <div class="chip-row">
-              <span class="chip">Flask</span>
-              <span class="chip">ReactJS</span>
-              <span class="chip">Node.js</span>
-              <span class="chip">Express</span>
-              <span class="chip">Spring Boot</span>
-              <span class="chip">PostgreSQL</span>
-              <span class="chip">MySQL</span>
-              <span class="chip">Supabase</span>
-              <span class="chip">Socket.IO</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Cloud, Tools &amp; Workflow</h3>
-            <div class="chip-row">
-              <span class="chip">AWS (Data &amp; Cloud)</span>
-              <span class="chip">Docker</span>
-              <span class="chip">Git &amp; GitHub</span>
-              <span class="chip">PowerBI</span>
-              <span class="chip">Agile / Scrum</span>
-            </div>
-          </div>
-        </div>
+        <span class="mono" style="font-size: 0.76rem; color: var(--muted);">10/2024 — 07/2025 · EUREKA COMPETITION</span>
       </div>
+
+      <article class="bento-card warm" style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.75fr); gap: 24px; align-items: center;">
+        <div>
+          <span class="work-kicker">SEMI-FINALIST // EUREKA SCIENTIFIC RESEARCH COMPETITION 2025</span>
+          <h3 style="margin: 6px 0 10px; font-size: 1.4rem;">Advanced Retinal Vessel Analysis Using Deep Learning for High-Resolution Image Segmentation</h3>
+          <p style="margin: 0; color: var(--soft);">
+            Ten-month undergraduate research investigating deep segmentation architectures for extracting fine
+            retinal micro-vessels from high-resolution fundus imagery, selected as a Semi-finalist at the national
+            Eureka Student Scientific Research Competition 2025.
+          </p>
+          <div class="tags">
+            <span class="tag">Deep Learning</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Medical Segmentation</span>
+            <span class="tag">High-Res Fundus</span>
+          </div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-box-head">RESEARCH DOSSIER</div>
+          <div class="ledger-row"><span>STATUS</span><strong class="amber">Semi-finalist '25</strong></div>
+          <div class="ledger-row"><span>DURATION</span><strong>10/2024 — 07/2025</strong></div>
+          <div class="ledger-row"><span>AFFILIATION</span><strong>HCMUTE · IT</strong></div>
+        </div>
+      </article>
     </section>
 
-    <!-- 05 Awards & Education -->
-    <section id="awards" class="block">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <span class="kicker">05</span>
-            <h2>Awards, Certifications &amp; Education</h2>
+    <!-- 03 Technical Matrix & Honors -->
+    <section id="stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="idx-badge">03</span>
+          <h2>Technical Matrix &amp; Honors</h2>
+        </div>
+      </div>
+
+      <div class="split-bento">
+        <div class="bento-card">
+          <div class="ledger-head" style="margin-bottom: 14px;">
+            <span>// ENGINEERING STACK</span>
+            <span style="color: var(--muted);">4 DOMAINS</span>
           </div>
-          <p class="section-note">Verified milestones &amp; academic record</p>
+          <div class="matrix-rows">
+            <div class="matrix-row">
+              <div class="matrix-cat">AI &amp; DATA</div>
+              <div class="tags" style="margin-top: 0;">
+                <span class="tag">Deep Learning</span>
+                <span class="tag">Computer Vision</span>
+                <span class="tag">NLP</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">TensorFlow</span>
+                <span class="tag">Hugging Face</span>
+                <span class="tag">LangChain</span>
+                <span class="tag">FAISS</span>
+                <span class="tag">SHAP</span>
+              </div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-cat">LANGUAGES</div>
+              <div class="tags" style="margin-top: 0;">
+                <span class="tag">Python</span>
+                <span class="tag">Java</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">SQL</span>
+                <span class="tag">C#</span>
+              </div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-cat">WEB &amp; DB</div>
+              <div class="tags" style="margin-top: 0;">
+                <span class="tag">Flask</span>
+                <span class="tag">ReactJS</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Express</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Supabase</span>
+              </div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-cat">CLOUD &amp; OPS</div>
+              <div class="tags" style="margin-top: 0;">
+                <span class="tag">AWS (Data &amp; Cloud)</span>
+                <span class="tag">Docker</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">PowerBI</span>
+                <span class="tag">Agile / Scrum</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="two-col">
-          <ul class="timeline-list">
-            <li class="timeline-item">
+        <div class="bento-card">
+          <div class="ledger-head" style="margin-bottom: 14px;">
+            <span>// AWARDS &amp; CERTIFICATIONS</span>
+            <span style="color: var(--muted);">2023—2026</span>
+          </div>
+          <ul class="award-list">
+            <li class="award-item">
               <div>
-                <strong>Agile/Scrum Training Certificate – Axon Active</strong>
-                <span>Hands-on Agile software delivery and Scrum ceremonies training</span>
+                <strong>Agile/Scrum Training Certificate — Axon Active</strong>
+                <span>Agile software delivery &amp; collaborative sprint engineering</span>
               </div>
-              <span class="year-pill">2026</span>
+              <span class="yr">2026</span>
             </li>
-            <li class="timeline-item">
+            <li class="award-item">
               <div>
-                <strong>Semi-finalist – Eureka Scientific Research Competition</strong>
-                <span>Deep Learning for High-Resolution Retinal Vessel Segmentation</span>
+                <strong>Semi-finalist — Eureka Scientific Research</strong>
+                <span>Deep learning retinal vessel high-res segmentation</span>
               </div>
-              <span class="year-pill">2025</span>
+              <span class="yr">2025</span>
             </li>
-            <li class="timeline-item">
+            <li class="award-item">
               <div>
-                <strong>AWS Certifications in Data &amp; Cloud</strong>
-                <span>Verified digital badges published on <a
-                    href="https://www.credly.com/users/tran-huynh-xuan-thanh/badges#credly" target="_blank"
-                    rel="noopener" style="color: var(--mint); text-decoration: underline;">Credly</a></span>
+                <strong>AWS Data &amp; Cloud Certifications</strong>
+                <span>Verified digital credentials published on <a href="https://www.credly.com/users/tran-huynh-xuan-thanh/badges#credly" target="_blank" rel="noopener" class="amber" style="text-decoration: underline;">Credly</a></span>
               </div>
-              <span class="year-pill">2025 – now</span>
+              <span class="yr">2025+</span>
             </li>
-            <li class="timeline-item">
+            <li class="award-item">
               <div>
                 <strong>IELTS Academic 6.0</strong>
-                <span>English proficiency for technical documentation and research</span>
+                <span>English proficiency for research and technical writing</span>
               </div>
-              <span class="year-pill">2023</span>
+              <span class="yr">2023</span>
             </li>
           </ul>
-
-          <div class="edu-card">
-            <div>
-              <span class="project-tag">Bachelor of Information Technology</span>
-              <h3>HCMC University of Technology and Engineering (HCMUTE)</h3>
-              <p>Major in <strong>Artificial Intelligence</strong> · 2023 – Expected 2027</p>
-              <p style="margin-top: 14px; color: var(--muted); font-size: 0.94rem;">
-                Focused coursework across Deep Learning, Computer Vision, Natural Language Processing,
-                Data Science, Software Engineering, and Database Systems.
-              </p>
-            </div>
-            <div class="quick-card" style="background: rgba(7, 11, 25, 0.52);">
-              <div class="quick-item">
-                <span>Current GPA</span>
-                <strong class="accent">3.32 / 4.00</strong>
-              </div>
-              <div class="quick-item">
-                <span>Track</span>
-                <strong>Artificial Intelligence</strong>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- 06 Contact -->
-    <section id="contact" class="block">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <span class="kicker">06</span>
-            <h2>Get in Touch</h2>
-          </div>
-          <p class="section-note">Ho Chi Minh City, Vietnam · Open to AI/ML internships</p>
+    <!-- 04 Contact -->
+    <section id="contact">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="idx-badge">04</span>
+          <h2>Direct Contact</h2>
         </div>
+        <span class="mono" style="font-size: 0.76rem; color: var(--muted);">CLICK EMAIL TO COPY</span>
+      </div>
 
-        <div class="contact-grid">
-          <a class="contact-card" href="mailto:tranthanhzt123321@gmail.com">
-            <span>Email</span>
-            <strong>tranthanhzt123321@gmail.com</strong>
-          </a>
-          <a class="contact-card" href="https://www.linkedin.com/in/thanh-tran-a08b3b281/" target="_blank"
-            rel="noopener">
-            <span>LinkedIn</span>
-            <strong>/in/thanh-tran-a08b3b281</strong>
-          </a>
-          <a class="contact-card" href="https://github.com/xThanhSaDec" target="_blank" rel="noopener">
-            <span>GitHub</span>
-            <strong>github.com/xThanhSaDec</strong>
-          </a>
-          <a class="contact-card" href="https://www.credly.com/users/tran-huynh-xuan-thanh/badges#credly"
-            target="_blank" rel="noopener">
-            <span>Credly</span>
-            <strong>AWS &amp; Cloud Badges</strong>
-          </a>
-        </div>
+      <div class="contact-bar">
+        <button class="contact-tile" id="copy-email" type="button" data-email="tranthanhzt123321@gmail.com">
+          <span id="email-label">EMAIL // CLICK TO COPY</span>
+          <strong>tranthanhzt123321@gmail.com</strong>
+        </button>
+        <a class="contact-tile" href="https://www.linkedin.com/in/thanh-tran-a08b3b281/" target="_blank" rel="noopener">
+          <span>LINKEDIN</span>
+          <strong>/in/thanh-tran-a08b3b281 &nearr;</strong>
+        </a>
+        <a class="contact-tile" href="https://github.com/xThanhSaDec" target="_blank" rel="noopener">
+          <span>GITHUB</span>
+          <strong>github.com/xThanhSaDec &nearr;</strong>
+        </a>
+        <a class="contact-tile" href="https://www.credly.com/users/tran-huynh-xuan-thanh/badges#credly" target="_blank" rel="noopener">
+          <span>CREDLY</span>
+          <strong>AWS Badges &nearr;</strong>
+        </a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="shell footer-inner">
-      <span>Tran Huynh Xuan Thanh · Aurora Night Portfolio</span>
-      <span>Built for GitHub Pages · xThanhSaDec</span>
+    <div class="shell footer-flex">
+      <span>XTHANHSADEC // OBSIDIAN &amp; AMBER BENTO LAB</span>
+      <span class="amber">HO CHI MINH CITY · OPEN TO INTERNSHIPS</span>
     </div>
   </footer>
+
+  <script>
+    // Interactive project filtering
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.work-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const cats = (card.dataset.cats || '').split(' ');
+          card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+        });
+      });
+    });
+
+    // Click-to-copy email button
+    const copyBtn = document.getElementById('copy-email');
+    const emailLabel = document.getElementById('email-label');
+    if (copyBtn && emailLabel) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          emailLabel.textContent = 'COPIED TO CLIPBOARD';
+          setTimeout(() => { emailLabel.textContent = 'EMAIL // CLICK TO COPY'; }, 2200);
+        } catch {
+          window.location.href = 'mailto:' + email;
+        }
+      });
+    }
+  </script>
 </body>
 
 </html>
