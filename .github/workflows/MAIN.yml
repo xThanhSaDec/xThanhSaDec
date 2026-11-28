@@ -1,0 +1,47 @@
+# Generates the stats cards, then publishes them to the `output` branch.
+# README reads: raw.githubusercontent.com/xThanhSaDec/xThanhSaDec/output/{stats,top-langs}.svg
+
+name: Generate Profile Cards
+
+on:
+  schedule:
+    - cron: "0 */12 * * *" # every 12 hours
+  workflow_dispatch:       # run manually from the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Colors follow the Aurora Night palette (scripts/build_aurora_svgs.py).
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: show_icons=true&rank_icon=github&bg_color=0D152C&title_color=34F5C5&icon_color=A78BFA&text_color=C4D9EC&ring_color=34F5C5&border_color=1E2E58&border_radius=20
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: layout=compact&langs_count=6&hide=html,css&bg_color=0D152C&title_color=34F5C5&text_color=C4D9EC&border_color=1E2E58&border_radius=20
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Push to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
